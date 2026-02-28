@@ -14,10 +14,10 @@
         clockEntry.css({
             position: 'fixed',
             top: '26px',
-            right: '28px',
+            left: '28px',
             display: 'flex',
             flexDirection: 'column',
-            alignItems: 'flex-end',
+            alignItems: 'flex-start',
             gap: '4px',
             color: '#ffffff',
             zIndex: '100',
@@ -29,7 +29,7 @@
             fontWeight: '600',
             letterSpacing: '0.18em',
             textTransform: 'uppercase',
-            color: 'rgba(255,255,255,0.52)',
+            color: 'rgba(255,255,255,0.82)',
             textShadow: '0 1px 8px rgba(0,0,0,0.18)'
         });
 
