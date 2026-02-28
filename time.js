@@ -6,45 +6,40 @@
 
         var clockEntry = $(
             '<div class="lampa-clock-widget">' +
-                '<span class="lampa-clock-label">TIME</span>' +
+                '<span class="lampa-clock-label"></span>' +
                 '<span class="lampa-clock-value">00:00</span>' +
             '</div>'
         );
 
         clockEntry.css({
             position: 'fixed',
-            top: '24px',
-            right: '24px',
+            top: '26px',
+            right: '28px',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'flex-end',
-            gap: '2px',
-            padding: '14px 18px 12px',
-            minWidth: '150px',
-            borderRadius: '18px',
-            background: 'linear-gradient(135deg, rgba(22,28,36,0.92), rgba(45,58,72,0.78))',
-            border: '1px solid rgba(255,255,255,0.14)',
-            boxShadow: '0 10px 30px rgba(0,0,0,0.28)',
-            backdropFilter: 'blur(14px)',
-            WebkitBackdropFilter: 'blur(14px)',
+            gap: '4px',
             color: '#ffffff',
             zIndex: '100',
-            fontFamily: '"Segoe UI", "Helvetica Neue", Arial, sans-serif'
+            fontFamily: '"SF Pro Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif'
         });
 
         clockEntry.find('.lampa-clock-label').css({
-            fontSize: '0.7rem',
+            fontSize: '0.92rem',
             fontWeight: '600',
-            letterSpacing: '0.22em',
-            color: 'rgba(255,255,255,0.62)'
+            letterSpacing: '0.18em',
+            textTransform: 'uppercase',
+            color: 'rgba(255,255,255,0.52)',
+            textShadow: '0 1px 8px rgba(0,0,0,0.18)'
         });
 
         clockEntry.find('.lampa-clock-value').css({
-            fontSize: '2.6rem',
-            lineHeight: '1',
-            fontWeight: '700',
-            letterSpacing: '0.04em',
-            textShadow: '0 3px 12px rgba(0,0,0,0.28)'
+            fontSize: '3.2rem',
+            lineHeight: '0.95',
+            fontWeight: '500',
+            letterSpacing: '0.03em',
+            color: 'rgba(255,255,255,0.82)',
+            textShadow: '0 2px 14px rgba(0,0,0,0.22)'
         });
 
         $('body').append(clockEntry);
@@ -53,6 +48,12 @@
             var date = new Date();
             var hours = date.getHours().toString().padStart(2, '0');
             var mins = date.getMinutes().toString().padStart(2, '0');
+            var dateText = date.toLocaleDateString('ru-RU', {
+                weekday: 'short',
+                day: 'numeric'
+            }).replace('.', '');
+
+            clockEntry.find('.lampa-clock-label').text(dateText);
             clockEntry.find('.lampa-clock-value').text(hours + ':' + mins);
         }
 
